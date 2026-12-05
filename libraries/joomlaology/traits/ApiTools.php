@@ -93,12 +93,13 @@ trait ApiTools
 
         // Prepare response object.
         // Log::add(print_r($existenceCheckDbResults, true), Log::INFO);
-        if ($existenceCheckDbResults["$userName"]['usrId'] && $existenceCheckDbResults["$userName"]['usrName']) {
+        $row = $existenceCheckDbResults["$userName"] ?? null;
+        if ($row && $row['usrId'] && $row['usrName']) {
             $existingJUser = new stdClass();
-            $existingJUser->userId          = $existenceCheckDbResults["$userName"]['usrId'];
-            $existingJUser->userDisplayName = $existenceCheckDbResults["$userName"]['usrDisplayName'];
-            $existingJUser->userName        = $existenceCheckDbResults["$userName"]['usrName'];
-            $existingJUser->userEmail       = $existenceCheckDbResults["$userName"]['usrEmail'];
+            $existingJUser->userId          = $row['usrId'];
+            $existingJUser->userDisplayName = $row['usrDisplayName'];
+            $existingJUser->userName        = $row['usrName'];
+            $existingJUser->userEmail       = $row['usrEmail'];
             $existingJUser->userExists      = true;
         } else {
             $existingJUser = new stdClass();
