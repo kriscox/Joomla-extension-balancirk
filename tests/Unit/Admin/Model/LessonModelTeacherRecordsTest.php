@@ -475,6 +475,11 @@ namespace CoCoCo\Component\Balancirk\Tests\Unit\Admin\Model {
                     return $this->qb;
                 }
 
+                public function createQuery(): object
+                {
+                    return $this->getQuery(true);
+                }
+
                 public function quoteName(mixed $n): string
                 {
                     return "`$n`";
@@ -543,6 +548,11 @@ namespace CoCoCo\Component\Balancirk\Tests\Unit\Admin\Model {
                 public function getQuery(bool $new): object
                 {
                     return $this->qb;
+                }
+
+                public function createQuery(): object
+                {
+                    return $this->getQuery(true);
                 }
 
                 public function quoteName(mixed $n): string
@@ -631,6 +641,11 @@ namespace CoCoCo\Component\Balancirk\Tests\Unit\Admin\Model {
                             return $this;
                         }
                     };
+                }
+
+                public function createQuery(): object
+                {
+                    return $this->getQuery(true);
                 }
 
                 public function quoteName(mixed $n): string
