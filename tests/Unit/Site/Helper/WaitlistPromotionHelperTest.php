@@ -121,7 +121,7 @@ final class WaitlistPromotionFakeDatabase
 
     public function getQuery(bool $new): object
     {
-        return new class {
+        return $this->query = new class {
             public string $type = 'select';
             public array $select = [];
             public string $table = '';
@@ -174,6 +174,11 @@ final class WaitlistPromotionFakeDatabase
                 return $this;
             }
         };
+    }
+
+    public function createQuery(): object
+    {
+        return $this->getQuery(true);
     }
 
     public function quoteName(mixed $name): string
