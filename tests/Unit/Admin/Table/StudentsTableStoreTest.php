@@ -20,8 +20,28 @@ namespace Joomla\CMS\Table {
         #[\AllowDynamicProperties]
         class Table
         {
+            /** @var string[] */
+            protected array $errors = [];
+
             public function __construct(string $table, string $key, mixed $db)
             {
+            }
+
+            public function setError(string $error): void
+            {
+                $this->errors[] = $error;
+            }
+
+            public function getError(): string
+            {
+                return $this->errors[0] ?? '';
+            }
+
+            // No `: bool` return type — subclass check()/store() omit it and
+            // PHP requires the child signature to be compatible.
+            public function check()
+            {
+                return true;
             }
 
             // No `: bool` return type — StudentsTable::store() omits it,
